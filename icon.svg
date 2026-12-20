@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#163657"/>
+      <stop offset="100%" stop-color="#0B1D31"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5CD8F5"/>
+      <stop offset="100%" stop-color="#25B8D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="52" y="52" width="408" height="408" rx="84" fill="#112A45" stroke="rgba(37,184,217,0.32)" stroke-width="6"/>
+  <!-- Subtle grid wells -->
+  <g fill="#193A5E">
+    <rect x="96" y="96" width="88" height="88" rx="20"/>
+    <rect x="212" y="96" width="88" height="88" rx="20"/>
+    <rect x="328" y="96" width="88" height="88" rx="20"/>
+    <rect x="96" y="212" width="88" height="88" rx="20"/>
+    <rect x="212" y="212" width="88" height="88" rx="20"/>
+    <rect x="328" y="212" width="88" height="88" rx="20"/>
+    <rect x="96" y="328" width="88" height="88" rx="20"/>
+    <rect x="212" y="328" width="88" height="88" rx="20"/>
+    <rect x="328" y="328" width="88" height="88" rx="20"/>
+  </g>
+  <!-- Bent Cyan Hero Arrow -->
+  <path d="M140 372 L140 164 Q140 140 164 140 L348 140" fill="none" stroke="url(#cyanGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M322 92 L408 140 L322 188 Q340 140 322 92 Z" fill="#5CD8F5"/>
+  <!-- Cream Counter Arrow -->
+  <path d="M372 372 L256 372 Q232 372 232 348 L232 256" fill="none" stroke="#FFE7D0" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 276 L232 200 L276 276 Q232 260 188 276 Z" fill="#FFE7D0"/>
+</svg>
