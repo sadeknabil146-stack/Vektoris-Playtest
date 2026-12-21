@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'vektoris-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -37,16 +37,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
+  const isCode = request.destination === 'script' || request.destination === 'style' ||
+    request.destination === 'document';
+  event.respondWith((async () => {
+    if (isCode) {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
+        if (response.ok) void caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
         return response;
-      });
-    })
-  );
+      } catch {
+        return (await caches.match(request)) || Response.error();
+      }
+    }
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) void caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+    return response;
+  })());
 });
